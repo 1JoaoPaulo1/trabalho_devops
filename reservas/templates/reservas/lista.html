@@ -1,0 +1,19 @@
+{% extends "reservas/base.html" %}
+{% block conteudo %}
+<h2>Recursos</h2>
+<ul>{% for r in recursos %}<li>{{ r.nome }} ({{ r.get_tipo_display }})</li>{% empty %}<li>Nenhum recurso cadastrado.</li>{% endfor %}</ul>
+<h2>Reservas</h2>
+<table>
+<tr><th>Recurso</th><th>Responsavel</th><th>Data</th><th>Horario</th><th>Status</th><th>Acoes</th></tr>
+{% for r in reservas %}
+<tr>
+<td>{{ r.recurso.nome }}</td><td>{{ r.responsavel }}</td><td>{{ r.data|date:"d/m/Y" }}</td>
+<td>{{ r.hora_inicio }} - {{ r.hora_fim }}</td><td>{{ r.get_status_display }}</td>
+<td>{% if r.status == "ativa" %}
+<form method="post" action="/concluir/{{ r.id }}/" style="display:inline">{% csrf_token %}<button>Concluir</button></form>
+<form method="post" action="/cancelar/{{ r.id }}/" style="display:inline">{% csrf_token %}<button>Cancelar</button></form>
+{% endif %}</td>
+</tr>
+{% empty %}<tr><td colspan="6">Nenhuma reserva ainda.</td></tr>{% endfor %}
+</table>
+{% endblock %}

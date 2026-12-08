@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Reservas</title>
+<style>
+:root{--django-blue:#417690;--django-blue-dark:#205067;--django-blue-light:#eaf2f6;--text:#263746;--muted:#647786;--border:#d8e2e9;--surface:#fff;--background:#f3f6f8}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1050px;margin:36px auto;padding:0 22px;color:var(--text);background:var(--background);line-height:1.55}
+header{background:var(--django-blue);color:#fff;padding:24px 28px;border-radius:12px 12px 0 0;box-shadow:0 3px 10px rgba(25,55,72,.12)}
+h1{font-size:1.7rem;line-height:1.2;margin:0;font-weight:650;letter-spacing:.1px}
+nav{display:flex;flex-wrap:wrap;gap:8px;background:var(--django-blue-dark);padding:12px 18px;border-radius:0 0 12px 12px;margin-bottom:24px}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.94rem;font-weight:550;transition:background .15s ease}
+nav a:hover,nav a:focus{background:rgba(255,255,255,.17);text-decoration:none}
+main{background:var(--surface);padding:26px;border:1px solid var(--border);border-radius:12px;box-shadow:0 5px 18px rgba(33,65,84,.06);min-height:180px}
+h2{font-size:1.3rem;color:var(--django-blue-dark);margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--django-blue-light)}
+h2:not(:first-child){margin-top:28px}
+p{margin:12px 0}
+a{color:var(--django-blue);font-weight:550}
+a:hover{color:var(--django-blue-dark)}
+table{border-collapse:collapse;width:100%;margin:14px 0 4px;background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+th{background:var(--django-blue);color:#fff;text-align:left;font-weight:600}
+td,th{border:1px solid var(--border);padding:11px 12px;vertical-align:middle}
+tbody tr:nth-child(even){background:#f6f9fb}
+tbody tr:hover{background:var(--django-blue-light)}
+ul{padding-left:22px}
+li{margin:5px 0}
+button{font:inherit;font-size:.92rem;font-weight:600;color:#fff;background:var(--django-blue);border:1px solid var(--django-blue);border-radius:6px;padding:8px 14px;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+button:hover{background:var(--django-blue-dark);border-color:var(--django-blue-dark)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bc5d9;outline-offset:2px}
+form p{margin:15px 0}
+label{font-weight:600;color:var(--text)}
+input,select,textarea{font:inherit;max-width:100%;padding:9px 11px;border:1px solid #b9cbd6;border-radius:6px;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--django-blue);outline:2px solid rgba(65,118,144,.14)}
+hr{display:none}
+@media(max-width:650px){body{margin:16px auto;padding:0 12px}header{padding:20px}main{padding:17px;overflow-x:auto}nav{gap:4px;padding:10px}nav a{padding:7px 9px;font-size:.88rem}td,th{padding:8px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><h1>Sistema de Reservas</h1></header>
+<nav aria-label="Navegação principal"><a href="/">Reservas</a><a href="/nova/">Nova reserva</a><a href="/recurso/novo/">Novo recurso</a><a href="/metrics">Métricas</a><a href="/lento/">Rota lenta</a><a href="/erro/">Rota de erro</a></nav>
+<main>{% block conteudo %}{% endblock %}</main>
+</body>
+</html>

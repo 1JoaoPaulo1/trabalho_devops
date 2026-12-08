@@ -1,0 +1,6 @@
+{% extends "reservas/base.html" %}
+{% block conteudo %}
+<h2>Novo recurso</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Salvar recurso</button></form>
+<p><a href="/">Voltar</a></p>
+{% endblock %}

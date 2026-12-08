@@ -1,0 +1,20 @@
+groups:
+  - name: reservas
+    rules:
+      - alert: AppDown
+        expr: up{job="app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Aplicacao de reservas fora do ar"
+          description: "A aplicacao (job app) nao responde ao scrape do Prometheus ha pelo menos 1 minuto."
+
+      - alert: TaxaErrosAlta
+        expr: rate(app_erros_total[5m]) > 0.01
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Taxa de erros alta na aplicacao"
+          description: "A taxa de erros (app_erros_total) esta acima de 0.01/s nos ultimos 5 minutos."
